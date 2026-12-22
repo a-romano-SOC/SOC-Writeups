@@ -59,4 +59,8 @@ HTTP.URI..Injection rule sent by Firewall from attackers IP
 
 01:15 | After following the prankglassinebracket.jumpingcrab.com domain, it was resolved an associated server called po1s0n1vy.com. It lead me to the following email:  lillian.rose@po1s0n1vy[.]com. 
 
+
 01:30 | After looking after the ip 23.22.63.114 in ThreatMiner, we find one associated file with that IP. I ran it's HASH Value trough a detector and found a Malware asociated to it. It's name was MirandaTateScreensaver.scr.exe
+
+## Conclusion
+A brute-force attack was executed in our servers. After the first ShellShock vulnerability attacked failed, the attack continued using a script to attack the admin login page of Joomla. This prodcedure was successfull, as it allowed the attacker to instal a 3791.exe malware that lead to the deface of the site. Tracking the attack, an IP, Domain and possible identity of the attacker was stated. The problem was elevated to L2 to counter-meassure the attack
