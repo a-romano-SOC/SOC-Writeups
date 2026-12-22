@@ -1,26 +1,23 @@
-# System Info:
-	Ip attacker: 10.65.97.23
-	Lab VM IP: 10.65.177.184
-	
-	Dataset: BOTSv1
-	Suspect IP: 40.80.148.42
-	Brute-Force IP: 23.22.63.114
-	
-	Server IP: 192.168.250.70
-	Network Threath Detection: Suricata
+# System Info
+- **IP attacker:** 10.65.97.23
+- **Lab VM IP:** 10.65.177.184
+- **Dataset:** BOTSv1
+- **Suspect IP:** 40.80.148.42
+- **Brute-Force IP:** 23.22.63.114
+- **Server IP:** 192.168.250.70
+- **Network Threat Detection:** Suricata
 
-# Attack Info 
-	CVE: CVE-2014-6271
-	Entry Method: Brute Force Attack
-	File installed: 3791.exe
-		 HASH:MD5 HASH Value: AAE3F5A29935E6ABCC2C2754D12A9AF0
-		 Attack Method: SQL Injections. 
-	Alias: ab.exe
-	Malware Type: Trojan
-	HostName: prankglassinebracket.jumpingcrab.com
-	DNS finds:  po1s0n1vy.com -> lillian.rose@po1s0n1vy[.]com. 
-	Associated threath with 23.22.63.114: MirandaTateScreensaver.scr.exe
-
+# Attack Info
+- **CVE:** CVE-2014-6271
+- **Entry Method:** Brute Force Attack
+- **File installed:** 3791.exe
+  - **Type:** Trojan
+  - **MD5 hash:** AAE3F5A29935E6ABCC2C2754D12A9AF0
+- **Alias:** ab.exe
+- **Malware Type:** Trojan
+- **Hostname:** prankglassinebracket.jumpingcrab.com
+- **DNS finds:** po1s0n1vy.com → lillian.rose@po1s0n1vy[.]com
+- **Associated threat with 23.22.63.114:** MirandaTateScreensaver.scr.exe
 
 
 ## Summary
@@ -45,7 +42,7 @@ A deface attack was deployed at the client's web server. After reading the repor
 00:12 | Filtered by sourcetype to include suricata and added alert.signature and alert.signature_id to the fields so I could verify notifications from Suricata. This led me to a notification warning me about a possible Scripting Attempt. From reading the attempts of log in, I found Ip: 40.80.148.42 as a suspect, attempting to scan the server.
 
 
-![screenshot](images/Pasted%20image%2020261222033439.png)
+![screenshot](images/Pasted%20image%2020261222033838.png)
 
 00:15 | After following the Top Value from the screen shot, I found out a lot of attempts of logging in with fractions of seconds. I also noticed the CVE-2014-6271 alert and researched about it. Find out is a Shellshock, an exploit that let attackers run commands
 
@@ -58,7 +55,7 @@ A deface attack was deployed at the client's web server. After reading the repor
 
 01:00 | After looking for the suricata logs with a src ip = server ip, we found the jpeg from the deface. We found the attackers host to be: prankglassinebracket.jumpingcrab.com. I susspect that this was the work of the 3791.exe, making the server request for external files to the host prankglassinebracket.jumpingcrab.com.
 
-HTTP.URI.SQL.Injection rule sent by Firewall from attackers IP
+HTTP.URI..Injection rule sent by Firewall from attackers IP
 
 01:15 | After following the prankglassinebracket.jumpingcrab.com domain, it was resolved an associated server called po1s0n1vy.com. It lead me to the following email:  lillian.rose@po1s0n1vy[.]com. 
 
