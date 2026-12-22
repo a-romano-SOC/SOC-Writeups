@@ -1,90 +1,65 @@
-# [Incident Response with Splunk]
+# System Info:
+	Ip attacker: 10.65.97.23
+	Lab VM IP: 10.65.177.184
+	
+	Dataset: BOTSv1
+	Suspect IP: 40.80.148.42
+	Brute-Force IP: 23.22.63.114
+	
+	Server IP: 192.168.250.70
+	Network Threath Detection: Suricata
 
-> **Summary:** []
+# Attack Info 
+	CVE: CVE-2014-6271
+	Entry Method: Brute Force Attack
+	File installed: 3791.exe
+		 HASH:MD5 HASH Value: AAE3F5A29935E6ABCC2C2754D12A9AF0
+		 Attack Method: SQL Injections. 
+	Alias: ab.exe
+	Malware Type: Trojan
+	HostName: prankglassinebracket.jumpingcrab.com
+	DNS finds:  po1s0n1vy.com -> lillian.rose@po1s0n1vy[.]com. 
+	Associated threath with 23.22.63.114: MirandaTateScreensaver.scr.exe
 
-**Environment:** Isolated lab (VirtualBox)
-**Tools:** [Nmap, Wireshark, Splunk, …]
-**Date:** [2026-12]
-**Category:** [Network detection / Log analysis / Incident handling / …]
 
----
 
-## Overview
-[]
+## Summary
+A deface attack was deployed at the client's web server. After reading the report, I started looking for the suspicious logs mentioned in the brief and found alerts from Suricata about a registered type of attack classified CVE-2014-6271, used to scan the server.  I continued searching for other type of abnormal traffic and found out a lot of attemps to login to the admin page of our CMS, Joomla. This was a clear sign of a Brute Force Attack, so I began following the IP to find out more information about it. This research ended up with a hostname associated with a server and an email, which could be traced back to an associated treath called: MirandaTateScreensaver.scr.exe. 
 
-## Lab environment
-| Machine | Role | OS | IP |
-|---|---|---|---|
-| Kali | Attacker | Kali 2026.3 | 192.168.56.102 |
-| Ubuntu | Target | Ubuntu 26.04 | 192.168.56.101 |
+## Research
+00:00 | Identifying the compromised website based on report http://www.imreallynotbatman.com. Identified the protocol: http.  This tells me it will be displaying in port 80 for non-encrypted web traffic
 
-Isolated host-only network. NAT is used only for updates.
+00:01 | Took notes from the suggested Interesting log Sources in the report, making a cheatsheet of them to have at hand. See Images/CheatSheet interesting log sources.png
 
-![Lab topology](images/topology.png)
-*Figure 1: lab network layout.*
+00:05 | Started investigation by filtering the search by date, index and the given Domain Name , this will allow me to reduce the noise and focus on the proper traffic that im looking for.
 
----
 
-## Investigation
+00:06 | I start looking for some of the relevant log in the diferent fields. This is where I start because I didn't find any other information relevant to the case. If I haven't had those recomendations, I would have started looking to the most relevant fields and pay attention to the logs about it
 
-### 1. [What I was looking for]
-Command / query:
-​```
-[the exact command or query]
-​```
-[What it returned, and what I concluded from it.]
+00:10 | Identified Suricata as the most updated log in different fields.
 
-![Description](images/figure2.png)
-*Figure 2: [why this capture matters].*
+![screenshot](images/Pasted%20image%2020261222033411.png)
+![screenshot](images/Pasted%20image%2020261222033427.png)
+![screenshot](images/Pasted%20image%2020261222033439.png)
 
-### 2. [Next question I asked]
-Command / query:
-​```
-[command]
-​```
-[Finding and reasoning.]
+00:12 | Filtered by sourcetype to include suricata and added alert.signature and alert.signature_id to the fields so I could verify notifications from Suricata. This led me to a notification warning me about a possible Scripting Attempt. From reading the attempts of log in, I found Ip: 40.80.148.42 as a suspect, attempting to scan the server.
 
-![Description](images/figure3.png)
-*Figure 3: [what it shows].*
 
-### 3. [Continue as needed]
-[Same pattern: question → command → finding → evidence.]
+![screenshot](images/Pasted%20image%2020261222033439.png)
 
----
+00:15 | After following the Top Value from the screen shot, I found out a lot of attempts of logging in with fractions of seconds. I also noticed the CVE-2014-6271 alert and researched about it. Find out is a Shellshock, an exploit that let attackers run commands
 
-## Timeline
-| Time | Event |
-|---|---|
-| 00:00 | [first packet / first attempt] |
-| 00:03 | [key moment] |
-| 00:05 | [scan ends / access gained] |
+00:20 | Filtered by method to the admin login screen of Joomla to see the logs. Found a lot of attempts with the user=admin and a bunch of usual passwords. This confirms a Brute Force Attack
 
-## Indicators of compromise (IoCs)
-- **Source IP:** [x]
-- **Affected ports / paths:** [x]
-- **Files / hashes:** [x]
-- **Tools observed:** [x]
+00:30 | After filtering by user agent and credentials we found out that the attacker came with the correct password for admin: batman. One minute after, a log in was found from the attackers ip. For the brute force, the IP was 23.22.63.114. 
 
-## MITRE ATT&CK mapping
-| Technique | ID | Where observed |
-|---|---|---|
-| [Active Scanning] | [T1595] | [the port scan] |
+00:45 | After tracking the activity, found a suspicious 3791.exe and saw that it got executed in the cmd. Also managed to find the MD5 HASH. I updated the findings field on top. I will proceed with Action on Objective phase
 
-## Detection and recommendations
-**How to detect it**
-- [Filter, rule, or alert that would catch this.]
 
-**How to mitigate it**
-- [Firewall rule, hardening step, config change.]
+01:00 | After looking for the suricata logs with a src ip = server ip, we found the jpeg from the deface. We found the attackers host to be: prankglassinebracket.jumpingcrab.com. I susspect that this was the work of the 3791.exe, making the server request for external files to the host prankglassinebracket.jumpingcrab.com.
 
-## What I learned
-[2–3 honest lines about the concept or skill that became clear.]
+HTTP.URI.SQL.Injection rule sent by Firewall from attackers IP
 
----
+01:15 | After following the prankglassinebracket.jumpingcrab.com domain, it was resolved an associated server called po1s0n1vy.com. It lead me to the following email:  lillian.rose@po1s0n1vy[.]com. 
 
-## References
-- [TryHackMe room name](url) *(if applicable)*
-- [MITRE ATT&CK technique](url)
-
----
-*Lab scenario for educational purposes. All activity was performed in an isolated environment against systems I own. No real systems were attacked.*
+01:30 | After looking after the ip 23.22.63.114 in ThreatMiner, we find one associated file with that IP. I ran it's HASH Value trough a detector and found a Malware asociated to it. It's name was MirandaTateScreensaver.scr.exe
