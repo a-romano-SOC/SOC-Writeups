@@ -23,7 +23,7 @@
 ## Summary
 A deface attack was deployed at the client's web server. After reading the report, I started looking for the suspicious logs mentioned in the brief and found alerts from Suricata about a registered type of attack classified CVE-2014-6271, used to scan the server.  I continued searching for other type of abnormal traffic and found out a lot of attemps to login to the admin page of our CMS, Joomla. This was a clear sign of a Brute Force Attack, so I began following the IP to find out more information about it. This research ended up with a hostname associated with a server and an email, which could be traced back to an associated treath called: MirandaTateScreensaver.scr.exe. 
 
-## Research
+## Timeline
 00:00 | Identifying the compromised website based on report http://www.imreallynotbatman.com. Identified the protocol: http.  This tells me it will be displaying in port 80 for non-encrypted web traffic
 
 00:01 | Took notes from the suggested Interesting log Sources in the report, making a cheatsheet of them to have at hand. See Images/CheatSheet interesting log sources.png
