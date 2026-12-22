@@ -26,7 +26,7 @@ A deface attack was deployed at the client's web server. After reading the repor
 ## Timeline
 00:00 | Identifying the compromised website based on report http://www.imreallynotbatman.com. Identified the protocol: http.  This tells me it will be displaying in port 80 for non-encrypted web traffic
 
-00:01 | Took notes from the suggested Interesting log Sources in the report, making a cheatsheet of them to have at hand. See Images/CheatSheet interesting log sources.png
+00:01 | Took notes from the suggested Interesting log Sources in the report, making a cheatsheet of them to have at hand. See *Images/CheatSheet interesting log sources.png*
 
 00:05 | Started investigation by filtering the search by date, index and the given Domain Name , this will allow me to reduce the noise and focus on the proper traffic that im looking for.
 
