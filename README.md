@@ -9,6 +9,7 @@ I'm a technology teacher with a background in school IT support (networks, Wi-Fi
 | Investigation | Platform | Focus | Tools | Status |
 | --- | --- | --- | --- | --- |
 | [Incident Handling with Splunk](https://github.com/a-romano-SOC/SOC-Writeups/tree/main/incident-handling-splunk) | TryHackMe | Website defacement, Cyber Kill Chain | Splunk | Completed |
+| [Web Shell Detection Lab](https://github.com/a-romano-SOC/SOC-Writeups/tree/main/web-shell-detection-lab) | Home Lab | Website vulnerabilities exploit, Logs analysis | Splunk | In Process |
 
 ## How each write-up is organized
 
