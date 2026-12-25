@@ -11,6 +11,7 @@ I'm a technology teacher with a background in school IT support (networks, Wi-Fi
 | --- | --- | --- | --- | --- |
 | [Incident Handling with Splunk](https://github.com/a-romano-SOC/SOC-Writeups/tree/main/incident-handling-splunk) | TryHackMe | Website defacement, Cyber Kill Chain | Splunk | Completed |
 | [Web Shell Detection Lab](https://github.com/a-romano-SOC/SOC-Writeups/tree/main/web-shell-detection-lab) | Home Lab | Unrestricted file upload, Log analysis | Splunk | Awaiting Credentials |
+| [Web Shell Detection Lab](https://github.com/a-romano-SOC/SOC-Writeups/tree/main/traffic-capture-and-log-analysis) | Home Lab | Brute Force Attack, Log analysis | Log Files | Completed |
 
 ## How each write-up is organized
 
